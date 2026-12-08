@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe6f0">
+<title>Aarohi's Birthday Quest</title>
+<style>
+:root{--pink:#ff6f9f;--deep:#d94d82;--pale:#fff4f8;--ink:#65384c;--gold:#ffd76a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#ffe8f1 48%,#ffdce9 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#ff91b6 1px,transparent 1px);background-size:22px 22px}
+.wrap{width:min(680px,92%);margin:0 auto;padding:24px 0 48px;position:relative}
+header{text-align:center;margin:12px 0 20px}
+.kicker{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#bd6687;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(30px,8vw,46px);margin:8px 0;color:#c94d7e}
+.sub{font-size:14px;color:#98647a}
+.panel{background:#ffffffdf;border:1px solid #fff;border-radius:26px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 45px #b84b7518;backdrop-filter:blur(8px);text-align:center;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.level{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#c35a83;background:#fff0f5;padding:8px 14px;border-radius:30px}
+.big{font-size:64px;margin:18px 0 8px;filter:drop-shadow(0 6px 5px #e98aaa33);animation:float 2.4s ease-in-out infinite}
+h2{font-family:Georgia,serif;font-size:clamp(24px,6vw,32px);margin:8px 0 12px;color:#b94475}
+p{line-height:1.65;margin:6px 0 18px}
+button{border:0;border-radius:30px;background:linear-gradient(135deg,#ff82a9,#e65c91);color:white;font-weight:800;font-size:15px;padding:13px 24px;cursor:pointer;box-shadow:0 7px 16px #e86b9633;transition:.18s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}
+button.secondary{background:#fff0f5;color:#b94475;box-shadow:none;border:1px solid #ffd0df}
+.choices{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 16px}
+.choices button{min-width:105px}
+.progressbox{margin:18px 0 22px}
+.progressmeta{display:flex;justify-content:space-between;font-size:12px;color:#a66b82;font-weight:700;margin-bottom:8px}
+.track{height:9px;background:#f7cbd9;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ff9db9,#d94d82);border-radius:20px;transition:width .45s}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#f1c5d4}.dot.done{background:#e45e91;box-shadow:0 0 0 3px #ffe2ec}
+.feedback{min-height:25px;font-size:14px;font-weight:700;color:#c14d7c;margin:8px 0}
+.flower-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(330px,100%);margin:12px auto 16px}
+.tile{background:#fff2f7;border:2px solid #ffd4e2;border-radius:18px;padding:15px 8px;font-size:30px;min-height:75px;box-shadow:none;color:#9b5470}
+.tile.found{background:#ffe2ec;border-color:#e96c99}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(340px,100%);margin:12px auto}
+.memory{height:65px;border-radius:14px;background:#f9d5e2;color:#c64f7d;font-size:25px;padding:0;box-shadow:none}
+.memory.open{background:#fff4f8;border:2px solid #ffc2d6;color:#a33e6b}
+.gift{font-size:76px;cursor:pointer;transition:.3s}
+.gift.open{transform:rotate(-12deg) scale(1.15)}
+.starfield{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.star{font-size:34px;border:2px solid #ffe0a0;background:#fff9e9;border-radius:16px;padding:12px;box-shadow:none;color:#a46a36}
+.star.collected{background:#ffedb7;transform:scale(1.08)}
+.quiz{display:grid;gap:9px;width:min(340px,100%);margin:10px auto}
+.quiz button{background:#fff0f5;color:#a84470;box-shadow:none;border:1px solid #ffd3e1}
+.cake{font-size:78px;cursor:pointer;user-select:none;transition:.3s}
+.cake.cut{transform:scale(1.08) rotate(4deg)}
+.garden{font-size:34px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
+.garden span{opacity:0;transform:translateY(15px);animation:bloom .6s forwards}
+.garden span:nth-child(2){animation-delay:.15s}.garden span:nth-child(3){animation-delay:.3s}.garden span:nth-child(4){animation-delay:.45s}.garden span:nth-child(5){animation-delay:.6s}
+.shayari{background:#fff2f7;border-radius:20px;padding:20px 16px;margin:14px 0;color:#8e4565;font-family:Georgia,serif;font-size:18px;line-height:1.9;border:1px solid #ffd5e3}
+.signature{font-weight:800;color:#c34f7c;margin-top:8px}
+.hidden{display:none!important}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bloom{to{opacity:1;transform:translateY(0) scale(1.08)}}
+@media(max-width:420px){.panel{min-height:390px}.memory{height:58px}.choices button{min-width:90px;padding:12px 15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="kicker">a little birthday adventure</div>
+ <h1>For Aarohi 🌷</h1>
+ <div class="sub">10 छोटे-छोटे levels… और आख़िर में एक प्यारा सा surprise ✨</div>
+</header>
+<div class="progressbox">
+ <div class="progressmeta"><span id="progressText">Level 1 of 10</span><span id="percent">0% complete</span></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="dots" id="dots"></div>
+</div>
+<main class="panel" id="game" aria-live="polite"></main>
+</div>
+<script>
+const game=document.getElementById('game');
+let level=0, flowerFound=false, memoryFirst=null, memoryMatches=0, stars=0;
+const emojis=['🌸','🌷','🌼','🌺','💐','🪻'];
+function progress(){document.getElementById('progressText').textContent=`Level ${level+1} of 10`;document.getElementById('percent').textContent=`${level*10}% complete`;document.getElementById('fill').style.width=`${level*10}%`;document.getElementById('dots').innerHTML=Array.from({length:10},(_,i)=>`<span class="dot ${i<level?'done':''}"></span>`).join('')}
+function shell(n,icon,title,desc,body,btn='Continue ✨',action='nextLevel()'){
+ game.innerHTML=`<div class="level">LEVEL ${n} / 10</div><div class="big">${icon}</div><h2>${title}</h2><p>${desc}</p>${body}<div class="feedback" id="feedback"></div><button id="continue" class="${btn?'':'hidden'}" onclick="${action}">${btn}</button>`;
+}
+function nextLevel(){level=Math.min(level+1,10);progress();render()}
+function say(msg){const f=document.getElementById('feedback');if(f)f.textContent=msg}
+function render(){
+ progress();
+ if(level===0){shell(1,'💌','A secret invitation','Aarohi, तुम्हारे लिए एक छोटा-सा birthday quest तैयार किया है। हर level पूरा करने पर अगला खुल जाएगा। Ready?','<p>बस आराम से खेलना — सारे levels easy हैं। 💗</p>','Let’s begin 🌸');return}
+ if(level===1){shell(2,'🌷','Find the hidden flower','नीचे दिए गए फूलों में से एक अलग फूल ढूँढो। सही फूल पर tap करो।',`<div class="flower-grid">${['🌸','🌸','🌸','🌸','🌷','🌸'].map((e,i)=>`<button class="tile" onclick="pickFlower(${i})">${e}</button>`).join('')}</div>`,'Next level 🌟');document.getElementById('continue').disabled=true;return}
+ if(level===2){shell(3,'🧩','A tiny birthday puzzle','एक birthday में सबसे ज़रूरी चीज़ क्या होती है? सही जवाब चुनो।','<div class="choices"><button onclick="quizAnswer(this,true)">खुशियाँ 😊</button><button onclick="quizAnswer(this,false)">होमवर्क 📚</button><button onclick="quizAnswer(this,false)">अलार्म ⏰</button></div>','Unlock level 4 🔓');document.getElementById('continue').disabled=true;return}
+ if(level===3){memoryMatches=0;memoryFirst=null;const cards=['🌸','🎀','🌸','🎀','💗','🎂','💗','🎂'];cards.sort(()=>Math.random()-.5);shell(4,'🦋','Memory match','एक जैसे दो cards ढूँढो। बस दो जोड़ियाँ मिलानी हैं।',`<div class="memory-grid">${cards.map((e,i)=>`<button class="memory" data-e="${e}" onclick="flip(this)">${'❔'}</button>`).join('')}</div><p id="matchCount">0 / 4 pairs</p>`,'Next level 💫');document.getElementById('continue').disabled=true;return}
+ if(level===4){shell(5,'🎁','The little gift box','Gift box खोलने के लिए सही ribbon चुनो।',`<div class="choices"><button onclick="giftPick(this,false)">💙 Blue</button><button onclick="giftPick(this,true)">💗 Pink</button><button onclick="giftPick(this,false)">💚 Green</button></div><div class="gift" id="gift">🎁</div>`,'Open next level 🔑');document.getElementById('continue').disabled=true;return}
+ if(level===5){stars=0;shell(6,'⭐','Collect three lucky stars','तीन stars पर tap करके अपनी lucky stars इकट्ठा करो।',`<div class="starfield">${[1,2,3].map(i=>`<button class="star" onclick="collectStar(this)">⭐</button>`).join('')}</div><p id="starCount">0 / 3 stars</p>`,'Next level 🌠');document.getElementById('continue').disabled=true;return}
+ if(level===6){shell(7,'🎀','A super easy quiz','Birthday wish में कौन-सा शब्द सबसे अच्छा लगता है?',`<div class="quiz"><button onclick="quizAnswer(this,true)">खुश रहो हमेशा 💗</button><button onclick="quizAnswer(this,false)">जल्दी सो जाना 😴</button><button onclick="quizAnswer(this,false)">पढ़ाई करो 📖</button></div>`,'Continue 🎀');document.getElementById('continue').disabled=true;return}
+ if(level===7){shell(8,'🎂','Make a birthday wish','Cake पर tap करो और candle बुझाओ। मन में एक प्यारी-सी wish माँगना!','<div class="cake" id="cake" onclick="blowCake()">🎂</div><p id="cakeText">Tap the cake!</p>','Next level 🌷');document.getElementById('continue').disabled=true;return}
+ if(level===8){shell(9,'🌿','Welcome to the secret garden','तुमने सारे छोटे challenges पूरे कर लिए। अब तुम्हारे लिए एक फूलों भरा garden खुल रहा है।','<div class="garden"><span>🌸</span><span>🌷</span><span>🌼</span><span>🌺</span><span>💐</span></div><p>हर फूल के साथ एक अच्छी याद और ढेर सारी खुशियाँ।</p>','See your surprise 💝');return}
+ if(level===9){document.getElementById('percent').textContent='100% complete';document.getElementById('fill').style.width='100%';document.getElementById('progressText').textContent='Quest completed!';document.getElementById('dots').innerHTML=Array.from({length:10},()=>'<span class="dot done"></span>').join('');game.innerHTML=`<div class="level">FINAL LEVEL · UNLOCKED</div><div class="big">🎉💗🎂</div><h2>Happy Birthday, Aarohi!</h2><p>तुम्हारा आने वाला साल ढेर सारी खुशियाँ, सुकून और खूबसूरत पल लेकर आए। हमेशा मुस्कुराती रहना। 🌷</p><div class="shayari">खुशियों की वजहें मिलती रहें,<br>नए सपनों को मंज़िलें मिलती रहें।<br>ज़िंदगी का हर आने वाला साल,<br>तेरे लिए कुछ अच्छी यादें लाता रहे।</div><div class="signature">— raj</div><p style="margin-top:18px">Thanks for completing this little birthday quest! 🌸</p><button onclick="restart()">Play again ↻</button>`;return}
+}
+function pickFlower(i){if(i===4){document.querySelectorAll('.tile')[i].classList.add('found');say('Yay! तुमने सही फूल ढूँढ लिया 🌷');document.getElementById('continue').disabled=false}else say('एक बार और try करो 😊')}
+function quizAnswer(el,ok){if(ok){say('बिल्कुल सही! 🌸');document.getElementById('continue').disabled=false;document.querySelectorAll('.choices button,.quiz button').forEach(b=>b.disabled=true)}else say('कोई बात नहीं, एक और कोशिश! 💗')}
+function flip(el){if(el.classList.contains('open')||el.dataset.done)return;el.textContent=el.dataset.e;el.classList.add('open');if(!memoryFirst){memoryFirst=el;return}const first=memoryFirst;memoryFirst=null;if(first===el)return;if(first.dataset.e===el.dataset.e){first.dataset.done='1';el.dataset.done='1';memoryMatches++;document.getElementById('matchCount').textContent=`${memoryMatches} / 4 pairs`;if(memoryMatches===4){say('सारी जोड़ियाँ मिल गईं! 🦋');document.getElementById('continue').disabled=false}}else{setTimeout(()=>{first.textContent='❔';el.textContent='❔';first.classList.remove('open');el.classList.remove('open')},650)}}
+function giftPick(el,ok){if(ok){document.getElementById('gift').textContent='🎀🎁';document.getElementById('gift').classList.add('open');say('Gift unlocked! 🎁');document.getElementById('continue').disabled=false}else say('Pink ribbon वाली कोशिश करो 💗')}
+function collectStar(el){if(el.classList.contains('collected'))return;el.classList.add('collected');el.disabled=true;stars++;document.getElementById('starCount').textContent=`${stars} / 3 stars`;if(stars===3){say('तीनों lucky stars मिल गए! ⭐');document.getElementById('continue').disabled=false}}
+function blowCake(){document.getElementById('cake').textContent='🍰';document.getElementById('cake').classList.add('cut');document.getElementById('cakeText').textContent='Wish made! Candles blown! ✨';say('Birthday magic unlocked! 🎂');document.getElementById('continue').disabled=false}
+function restart(){level=0;render()}
+render();
+</script>
+</body>
+</html>
